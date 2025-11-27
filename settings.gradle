@@ -1,0 +1,10 @@
+rootProject.name = 'micro-lab'
+
+includeBuild 'eureka-server'
+includeBuild "api-gateway"
+includeBuild "github-config-server"
+includeBuild "user-service"
+includeBuild "booking-service"
+includeBuild "notification-service"
+includeBuild "favorite-service"
+includeBuild "review-service"

@@ -2,6 +2,7 @@ package org.example.notificationservice.service;
 
 import org.example.notificationservice.entity.Notification;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
 import javax.mail.*;
@@ -12,6 +13,8 @@ import java.util.Properties;
 
 @Service
 public class MailSender {
+    @Value("${email.api}")
+    private String emailAPI;
 
     public void sendMail(String to, String subject, String content) {
         String from = "nni44561@gmail.com";
@@ -29,7 +32,7 @@ public class MailSender {
                 new Authenticator() {
                     @Override
                     protected PasswordAuthentication getPasswordAuthentication() {
-                        return new PasswordAuthentication(from, "qxno brjq xkof dcxs");
+                        return new PasswordAuthentication(from, emailAPI);
                     }
                 }
         );
